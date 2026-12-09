@@ -5,3 +5,7 @@ sahasrara_dsh_memory/
 data/seed_history.json
 *.log
 .DS_Store
+
+build/
+dist/
+*.egg-info/
