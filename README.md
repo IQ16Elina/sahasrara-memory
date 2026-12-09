@@ -23,7 +23,17 @@ modified, and the server speaks the standard MCP stdio protocol.
 - Not a network service. It listens on nothing; it is spawned by the harness.
 - Not a place for secrets. Treat the memory root as plain text on disk.
 
-## Install (DeepSeek Harness 2026 bundle format)
+## Install
+
+### Any MCP client (pip)
+```
+pip install sahasrara-memory
+sahasrara-memory --check
+```
+Then point your client at the command `sahasrara-memory` - see [docs/MCP_CLIENTS.md](docs/MCP_CLIENTS.md)
+for Claude Desktop, Cursor and DeepSeek Harness examples.
+
+### DeepSeek Harness (bundled plugin, 2026 bundle format)
 1. Copy this directory somewhere stable.
 2. Materialise the config for your machine:
    ```

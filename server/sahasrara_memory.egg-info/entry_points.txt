@@ -1,0 +1,2 @@
+[console_scripts]
+sahasrara-memory = sahasrara_mcp_server:cli

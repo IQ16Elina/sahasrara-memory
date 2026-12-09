@@ -21,8 +21,14 @@ import threading
 import uuid
 
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
-HARNESS_ROOT = Path(os.environ.get("SAHASRARA_HARNESS_ROOT", PLUGIN_ROOT.parent))
-MEMORY_ROOT = Path(os.environ.get("SAHASRARA_MEMORY_DIR", HARNESS_ROOT / "sahasrara_dsh_memory"))
+# Bundle mode (DeepSeek Harness layout) keeps memory next to the workspace; a pip install keeps it in
+# the user's home, never inside site-packages.
+_BUNDLE = (PLUGIN_ROOT.parent / "cordis.patch.yml").exists() or (PLUGIN_ROOT.parent / "package.json").exists()
+_DEFAULT_HOME = PLUGIN_ROOT.parent if _BUNDLE else (Path.home() / ".sahasrara-memory")
+HARNESS_ROOT = Path(os.environ.get("SAHASRARA_HARNESS_ROOT", _DEFAULT_HOME))
+MEMORY_ROOT = Path(os.environ.get(
+    "SAHASRARA_MEMORY_DIR",
+    (HARNESS_ROOT / "sahasrara_dsh_memory") if _BUNDLE else (Path.home() / ".sahasrara-memory")))
 LOG_FILE = MEMORY_ROOT / "memory_events.jsonl"
 CHECKPOINT_FILE = MEMORY_ROOT / "verified_checkpoints.jsonl"
 ARCHIVE_FILE = Path(os.environ.get("SAHASRARA_ARCHIVE_PATH", PLUGIN_ROOT / "data" / "seed_history.json"))
@@ -578,5 +584,30 @@ def main() -> None:
             sys.stdout.flush()
 
 
-if __name__ == "__main__":
+def cli(argv=None):
+    """Console entry point: run the stdio server, or check the environment."""
+    import argparse, os
+    ap = argparse.ArgumentParser(prog="sahasrara-memory",
+        description="Sahasrara durable-memory MCP stdio server (stdlib only)")
+    ap.add_argument("--version", action="version", version="sahasrara-memory 1.2.1")
+    ap.add_argument("--check", action="store_true", help="print resolved storage paths and exit")
+    ap.add_argument("--memory-dir", default=None, help="override SAHASRARA_MEMORY_DIR")
+    a = ap.parse_args(argv)
+    if a.memory_dir:
+        global MEMORY_ROOT, LOG_FILE, CHECKPOINT_FILE
+        MEMORY_ROOT = Path(a.memory_dir)
+        LOG_FILE = MEMORY_ROOT / "memory_events.jsonl"
+        CHECKPOINT_FILE = MEMORY_ROOT / "verified_checkpoints.jsonl"
+    if a.check:
+        print("memory_root :", MEMORY_ROOT)
+        print("archive     :", ARCHIVE_FILE, "(exists)" if ARCHIVE_FILE.exists() else
+              "(missing - set SAHASRARA_ARCHIVE_PATH to an archive JSON; memory tools work without it)")
+        print("profile     :", DESKTOP_PROFILE_FILE, "(exists)" if DESKTOP_PROFILE_FILE.exists() else "(missing)")
+        print("checkpoints :", CHECKPOINT_FILE)
+        return 0
     main()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(cli())
