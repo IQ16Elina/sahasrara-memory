@@ -80,3 +80,12 @@ Three content-coupled tests are skipped unless you point `SAHASRARA_SEED` at a f
 
 ## License
 MIT - see LICENSE.
+
+## Publishing
+
+Releases are automated: pushing a `v*` tag builds the wheel/sdist and attaches them to the GitHub
+release (`.github/workflows/release.yml`). Publishing to PyPI uses **trusted publishing** (OIDC, no
+tokens) via `.github/workflows/publish.yml` on a published release.
+
+One-time setup on PyPI: *Your projects -> Publishing -> Add a pending publisher*
+(owner `IQ16Elina`, repository `sahasrara-memory`, workflow `publish.yml`, environment `pypi`).
