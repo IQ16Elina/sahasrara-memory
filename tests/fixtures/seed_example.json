@@ -1,0 +1,32 @@
+[
+ {
+  "seq": 1,
+  "role": "user",
+  "text": "Please summarise what we decided about the storage layout."
+ },
+ {
+  "seq": 2,
+  "role": "assistant",
+  "text": "We chose an append-only JSONL log with one file per memory root."
+ },
+ {
+  "seq": 3,
+  "role": "user",
+  "text": "Correction: the log is append-only but corrections supersede, they do not delete."
+ },
+ {
+  "seq": 4,
+  "role": "tool_result",
+  "text": "memory_status: memory_root=./memory, notes=0, corrections=0"
+ },
+ {
+  "seq": 5,
+  "role": "user",
+  "text": "Now implement reconcile and report what changed."
+ },
+ {
+  "seq": 6,
+  "role": "assistant",
+  "text": "Done: reconcile compared live profile against the stored report."
+ }
+]

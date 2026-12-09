@@ -1,0 +1,18 @@
+# PORTABLE cordis.patch.yml template — run install.py to materialise it with local paths.
+# Placeholders: {{PYTHON}} {{PLUGIN_DIR}} {{WORKSPACE}}
+- insert:
+    - id: sahasrara-priority-policy
+      name: '@local/sahasrara-memory'
+      config: {}
+    - id: sahasrara-memory-connector
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: sahasrara
+        transport: stdio
+        command: '{{PYTHON}}'
+        args:
+          - '{{PLUGIN_DIR}}/server/sahasrara_mcp_server.py'
+        cwd: '{{WORKSPACE}}'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 60000
+        failOnStartupError: true
