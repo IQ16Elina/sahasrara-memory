@@ -1,3 +1,9 @@
+<!-- mcp-name: io.github.IQ16Elina/sahasrara-memory -->
+[![tests](https://github.com/IQ16Elina/sahasrara-memory/actions/workflows/tests.yml/badge.svg)](https://github.com/IQ16Elina/sahasrara-memory/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![MCP](https://img.shields.io/badge/MCP-stdio_server-8A2BE2.svg)](https://modelcontextprotocol.io)
+
 # Sahasrara memory for DeepSeek Harness
 
 A local, source-aware **durable memory** plugin for [DeepSeek Harness](https://github.com/deepseek-ai).
