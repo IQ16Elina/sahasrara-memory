@@ -90,3 +90,7 @@ tokens) via `.github/workflows/publish.yml` on a published release.
 
 One-time setup on PyPI: *Your projects -> Publishing -> Add a pending publisher*
 (owner `IQ16Elina`, repository `sahasrara-memory`, workflow `publish.yml`, environment `pypi`).
+
+## Engineering notes
+
+- [What we learned: 252 messages, 22 false claims, three measurement bugs](docs/WHAT_WE_LEARNED.md)
